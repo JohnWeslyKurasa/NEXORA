@@ -1,9 +1,13 @@
-import Redis from "ioredis"
+import Redis from "ioredis";
 
-const redis = new Redis(process.env.REDIS_URL)
+const redis = new Redis(process.env.REDIS_URL);
 
 redis.on("connect", () => {
-    console.log("redis connected")
-})
+  console.log("redis connected");
+});
 
-export default redis
+redis.on("error", (err) => {
+  console.error("redis error:", err.message);
+});
+
+export default redis;

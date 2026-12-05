@@ -9,11 +9,19 @@ import { getCurrentUser } from "./controllers/user.controler.js"
 import { proxyWithHeaders } from "./utils/proxyWithHeader.js"
 const app=express()
 dotenv.config()
+app.set("trust proxy", 1)
 
 app.use(express.json())
 
+const allowedOrigins = [
+    process.env.FRONTEND_URL,
+    process.env.CLIENT_URL,
+    "https://nexora-phi-ruddy.vercel.app",
+    "http://localhost:5173",
+].filter(Boolean);
+
 app.use(cros({
-    origin: process.env.FRONTEND_URL,
+    origin: allowedOrigins,
     credentials: true
 }))
 
