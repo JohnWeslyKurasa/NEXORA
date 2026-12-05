@@ -1,0 +1,22 @@
+import express from "express";
+import dotenv from "dotenv";
+import { connectDB } from "./config/db.js";
+import interviewRouter from "./routes/interview.route.js";
+
+dotenv.config();
+
+const app = express();
+const PORT = process.env.PORT || 8003;
+
+app.use(express.json());
+
+app.get("/health", (req, res) => {
+  res.send("Interview service is running");
+});
+
+app.use("/", interviewRouter);
+
+app.listen(PORT, () => {
+  console.log(`Interview service is running on ${PORT}`);
+  connectDB();
+});
