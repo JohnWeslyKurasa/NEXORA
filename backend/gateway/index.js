@@ -21,7 +21,16 @@ const allowedOrigins = [
 ].filter(Boolean);
 
 app.use(cros({
-    origin: allowedOrigins,
+    origin: (origin, callback) => {
+        if (
+            !origin ||
+            allowedOrigins.includes(origin) ||
+            /^https:\/\/nexora.*\.vercel\.app$/.test(origin)
+        ) {
+            return callback(null, true);
+        }
+        return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true
 }))
 
