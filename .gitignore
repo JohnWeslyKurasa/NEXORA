@@ -2,5 +2,7 @@ node_modules/
 dist/
 .env
 **/.env
+.env.*
+!.env.example
 backend/services/auth/serviceAccountKey.json
 .DS_Store
