@@ -11,6 +11,8 @@
 
 ---
 
+DEMO:https://nexora-k0wki5yty-nextgen-developers.vercel.app/dashboard
+
 ## 🚀 About NEXORA
 
 NEXORA is an AI-powered career preparation platform designed to help students and aspiring developers improve their technical skills, prepare for interviews, build better resumes, and plan their professional journeys.
